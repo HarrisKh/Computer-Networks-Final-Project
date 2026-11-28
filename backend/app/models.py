@@ -11,10 +11,13 @@ class User(Base):
     role = Column(String, nullable=False, default="user")
 
 
-class Record(Base):
-    __tablename__ = "records"
+class Complaint(Base):
+    __tablename__ = "complaints"
 
     id = Column(Integer, primary_key=True, index=True)
     owner_id = Column(Integer, nullable=False)
-    name = Column(String, nullable=False)
+    title = Column(String, nullable=False)
+    description = Column(String, nullable=False)
+    category = Column(String, nullable=False)
+    status = Column(String, nullable=False, default="pending")
     phone_encrypted = Column(String, nullable=False)
