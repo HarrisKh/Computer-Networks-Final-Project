@@ -14,7 +14,10 @@ from .schemas import HealthResponse
 from .models import Complaint
 from .schemas import ComplaintCreate, ComplaintOut, ComplaintStatusUpdate
 from .crypto_utils import encrypt_phone, decrypt_phone
+<<<<<<< HEAD
 from .auth import router as auth_router   # YOUR WORK – auth routes (Step 4)
+=======
+>>>>>>> feature/backend-db
 
 OWNER_ID_PLACEHOLDER = 1  # replace with the logged-in user's id once auth is merged
 
@@ -22,9 +25,12 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
 
+<<<<<<< HEAD
 # Register your auth router (Step 4)
 app.include_router(auth_router)
 
+=======
+>>>>>>> feature/backend-db
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):

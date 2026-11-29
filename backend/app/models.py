@@ -7,7 +7,10 @@ class User(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     email = Column(String, unique=True, index=True, nullable=False)
+<<<<<<< HEAD
     username = Column(String, nullable=False, default="")   # added for auth (Step 4)
+=======
+>>>>>>> feature/backend-db
     password_hash = Column(String, nullable=False)
     role = Column(String, nullable=False, default="user")
 
