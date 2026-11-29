@@ -11,13 +11,13 @@ from fastapi import Depends
 from .database import get_db, engine, Base
 from .schemas import HealthResponse
 
+
 from .models import Complaint
 from .schemas import ComplaintCreate, ComplaintOut, ComplaintStatusUpdate
 from .crypto_utils import encrypt_phone, decrypt_phone
 
 from .auth import router as auth_router   # YOUR WORK – auth routes (Step 4)
 
-feature/backend-db
 
 OWNER_ID_PLACEHOLDER = 1  # replace with the logged-in user's id once auth is merged
 
@@ -25,11 +25,9 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
 
-
 # Register your auth router (Step 4)
 app.include_router(auth_router)
 
-feature/backend-db
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
@@ -50,11 +48,15 @@ def health(db: Session = Depends(get_db)):
         db_ok = False
     return HealthResponse(hostname=hostname, ip=ip, database=db_ok)
 
+
+from fastapi import Request
+
 @app.get("/api/v1/whoami")
 def whoami(request: Request):
     client_ip = request.client.host
     server_ip = os.getenv("SERVER_IP", "127.0.0.1")
     verdict = "local" if client_ip in ("127.0.0.1", server_ip) else "remote"
+
     return {"client_ip": client_ip, "server_ip": server_ip, "status": verdict}
 
 def to_out(c: Complaint) -> ComplaintOut:
@@ -133,3 +135,5 @@ def delete_complaint(complaint_id: int, db: Session = Depends(get_db)):
     db.delete(c)
     db.commit()
     return None
+
+    return {"client_ip": client_ip, "server_ip": server_ip, "status": verdict}
