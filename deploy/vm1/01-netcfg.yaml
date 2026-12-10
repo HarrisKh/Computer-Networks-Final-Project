@@ -1,0 +1,14 @@
+# /etc/netplan/01-netcfg.yaml  (VM1 — <rollnoA>-web)
+# Subnet XX = 53  ->  192.168.53.10/24, NO gateway on the host-only adapter.
+# Check actual interface names on VM1 with `ip link` (usually enp0s3 = NAT, enp0s8 = Host-Only in VirtualBox).
+# Apply with:  sudo netplan apply
+
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: true
+    enp0s8:
+      addresses:
+        - 192.168.53.10/24
+      dhcp4: false
