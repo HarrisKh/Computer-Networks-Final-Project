@@ -1,0 +1,6 @@
+# /etc/hosts on VM1 (<rollnoA>-web)
+127.0.0.1   localhost
+127.0.1.1   <rollnoA>-web
+
+# Map VM2 API hostname over the Host-Only network (XX = 53)
+192.168.53.20   api.lab.local
